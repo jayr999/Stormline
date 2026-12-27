@@ -19,7 +19,7 @@ Everyone needs the same version. Open **Play with friends**, then either **Host 
 | `src` | The game: page, code, shaders, sound and scanned textures |
 | `app` | The Windows program, with the whole game in `app/Stormline.html` |
 
-Run it from source with `npm install` and `npm start`. Pushing a tag such as `v1.6.2` builds the exe and adds it to Releases.
+Run it from source with `npm install` and `npm start`. Raising the version in `package.json` on `main` builds the exe and adds it to Releases.
 
 ## Credits
 
