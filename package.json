@@ -1,0 +1,48 @@
+{
+  "name": "stormline",
+  "productName": "Stormline",
+  "version": "1.6.2",
+  "description": "Stormline",
+  "author": "Jay",
+  "main": "app/main.js",
+  "build": {
+    "appId": "game.stormline",
+    "files": [
+      "app/**/*"
+    ],
+    "directories": {
+      "output": "dist"
+    },
+    "electronLanguages": [
+      "en-US",
+      "en-GB"
+    ],
+    "compression": "normal",
+    "win": {
+      "target": [
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "icon.ico"
+    },
+    "portable": {
+      "artifactName": "Stormline.exe",
+      "unpackDirName": "StormlineGame"
+    }
+  },
+  "devDependencies": {
+    "@fontsource/barlow": "^6.0.0",
+    "@fontsource/big-shoulders-display": "^6.0.0",
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0"
+  },
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win portable --x64 --publish never"
+  },
+  "private": true
+}

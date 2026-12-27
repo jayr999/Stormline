@@ -1,0 +1,4 @@
+// What the game may ask of the program: VSync on or off, and finding other copies on the same network
+const { contextBridge, ipcRenderer } = require('electron');
+contextBridge.exposeInMainWorld('SLapp', { now: !process.argv.includes('--sl-novsync'), vsync: on => ipcRenderer.send('vsync', !!on) });
+contextBridge.exposeInMainWorld('SLnet', { host: q => ipcRenderer.send('net-host', { n: String(q.n), p: q.p | 0, v: q.v | 0 }), stop: () => ipcRenderer.send('net-stop'), scan: on => ipcRenderer.send('net-scan', !!on), answer: (id, code) => ipcRenderer.send('net-answer', id, String(code)), join: (h, p, code) => ipcRenderer.invoke('net-join', String(h), p | 0, String(code)), onfound: f => ipcRenderer.on('net-found', (e, q) => f(q)), onoffer: f => ipcRenderer.on('net-offer', (e, id, code) => f(id, code)) });
