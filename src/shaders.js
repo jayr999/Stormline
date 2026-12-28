@@ -1538,12 +1538,12 @@ GLSL.fwFS34 = `precision highp float;vec3 bb72(float t){float K=mix(8.,27.,clamp
 float h(vec2 p){p=fract(p*vec2(127.34,311.7));p+=dot(p,p+34.23);return fract(p.x*p.y);}
 float vn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1.,0.)),f.x),mix(h(i+vec2(0.,1.)),h(i+vec2(1.,1.)),f.x),f.y);}
 float fb(vec2 p){float a=.5,s=0.;for(int i=0;i<5;i++){s+=a*vn(p);p=p*2.03+vec2(1.7,-3.1);a*=.5;}return s;}
-void main(){float y=vU.y,x=vU.x*vF.z,L=vU.z*9.+vF.w*17.,t=uTime*1.15,H=vF.x;if(H<.01)discard;
+void main(){float y=vU.y,x=vU.x*vF.z,L=vU.z*9.+vF.w*17.,J=step(1.5,vF.y),op=mix(vF.y,1.,J),t=uTime*mix(1.15,2.05,J),H=vF.x;if(H<.01)discard;
 vec2 q=vec2(x*.62+L,y*2.1-t*2.7);float w1=fb(q*.75+vec2(0.,-t*.5)),w2=fb(q*1.15+vec2(w1*1.7,-t*.7+L));float n=fb(vec2(x*1.25+(w2-.5)*1.7*y+L,y*2.4-t*3.4)+w1);
-float tg=pow(fb(vec2(x*.85+L*.3,-t*1.25+L)),1.25)*1.55;float top=(.32+tg)*H;float ax=abs(vU.x)+(w1-.5)*.35;float ed=smoothstep(vF.y*.98,vF.y*.62,ax);top*=.35+.65*ed;
-float d=n*1.5+.34-y/max(top,.02)*.98;d=clamp(d*ed*smoothstep(1.,.66,y+(w2-.5)*.3),0.,1.);float core=smoothstep(.12,.95,d);
+float tg=pow(fb(vec2(x*.85+L*.3,-t*1.25+L)),1.25)*1.55;float top=(.32+tg)*H;top=mix(top,(.74+.3*tg)*H,J);float yy=clamp(y/.8,0.,1.);float ax=abs(vU.x+J*(w2-.5)*.5*yy)+(w1-.5)*mix(.35,.22,J);ax/=mix(1.,mix(.2,.86,pow(yy,.75)),J);float ed=smoothstep(op*.98,op*mix(.62,.18,J),ax);top*=.35+.65*ed;
+float d=n*1.5+.34-y/max(top,.02)*.98;d+=J*(.2-.24*yy);d*=mix(1.,.72+.62*fb(vec2(x*2.3+L,y*4.2-t*4.1)),J);d=clamp(d*ed*smoothstep(1.,.66,y+(w2-.5)*.3),0.,1.);float core=smoothstep(.12,.95,d);
 float lic=fb(vec2(x*3.1+(w1-.5)*2.4+L,y*3.6-t*5.2));float ht=clamp(core*.72+.3*(lic-.38)+.16*(1.-y)-.12*y,0.,1.);vec3 c=bb72(ht)*1.55;c=mix(c,vec3(.10,.035,.012),smoothstep(.55,1.,y)*(1.-core)*.5);
-float al=smoothstep(.03,.3,d);al*=.55+.42*core;gl_FragColor=vec4(c*al,al*.9);}`;
+float al=smoothstep(.03,.3,d);al*=.55+.42*core;al*=mix(1.,smoothstep(0.,.055,y)*(.25+.75*smoothstep(.06,.5,core)),J);gl_FragColor=vec4(c*al,al*.9);}`;
 
 GLSL.sbVS34 = `varying vec3 vP,vW,vX34;void main(){vP=position;vX34=normalize(mat3(instanceMatrix)*vec3(0.,0.,1.));vec4 w=modelMatrix*instanceMatrix*vec4(position,1.);vW=w.xyz;gl_Position=projectionMatrix*viewMatrix*w;}`;
 GLSL.sbFS34 = `precision highp float;varying vec3 vP,vW,vX34;uniform float uTime,uAm;uniform vec3 uC34;
